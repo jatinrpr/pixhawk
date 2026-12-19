@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pixhawk-square-nav"
+version = "0.1.0"
+description = "MAVSDK offboard velocity controller for autonomous square drone trajectories on PX4/Pixhawk."
+requires-python = ">=3.10"
+dependencies = [
+    "mavsdk>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.scripts]
+square-mission = "navigation.square_mission:main"

@@ -1,0 +1,7 @@
+menuconfig MODULES_BLDC_MOTOR_CONTROL
+	bool "bldc_motor_control"
+	default n
+	---help---
+		Enable the BLDC motor control module for individual and multi-motor
+		PWM testing, throttle ramp generation, closed-loop PID RPM regulation,
+		and automatic safety shutdown over uORB.

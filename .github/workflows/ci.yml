@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  cpp-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure CMake
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build C++ targets
+        run: cmake --build build --parallel
+      - name: Run C++ unit tests
+        run: ctest --test-dir build --output-on-failure
+      - name: Run BLDC bench simulation demo
+        run: ./build/bldc_bench_demo
+      - name: Syntax-check STM32 sensor header
+        run: g++ -std=c++17 -x c++-header -fsyntax-only -Wall -Wextra -Wpedantic -Werror stm32_study/sensor_config_reference.hpp
+
+  python-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run navigation unit tests
+        run: python -m unittest discover -s navigation/tests -v
+      - name: Run dry-run square mission simulation
+        run: python -m navigation.square_mission --dry-run --side 10 --speed 2.5 --altitude 5 --laps 1
